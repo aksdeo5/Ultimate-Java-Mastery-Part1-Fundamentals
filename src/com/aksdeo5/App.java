@@ -1,9 +1,9 @@
 package com.aksdeo5;
 
-import com.aksdeo5.projects.MortgageCalculator;
+import com.aksdeo5.exercises.FizzBuzz;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        MortgageCalculator.run();
+        FizzBuzz.run();
     }
 }
