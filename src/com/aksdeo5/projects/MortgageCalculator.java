@@ -9,14 +9,33 @@ public class MortgageCalculator {
   public static void run() {
     Scanner scanner = new Scanner(System.in);
 
-    System.out.print("Principal: ");
-    int principal = scanner.nextInt();
+    int principal;
+    float anualRatePercent;
+    byte periodInYears;
 
-    System.out.print("Rate (Annual %): ");
-    float anualRatePercent = scanner.nextFloat();
+    while (true) {
+      System.out.print("Principal: ");
+      principal = scanner.nextInt();
+      if (principal >= 1_000 && principal <= 1_000_000)
+        break;
+      System.out.println("Enter a number between 1,000 and 1,000,000.");
+    }
 
-    System.out.print("Period (Years): ");
-    byte periodInYears = scanner.nextByte();
+    while (true) {
+      System.out.print("Rate (Annual %): ");
+      anualRatePercent = scanner.nextFloat();
+      if (anualRatePercent > 0 && anualRatePercent <= 30)
+        break;
+      System.out.println("Enter a number greater than 0 and less than or equal to 30.");
+    }
+
+    while (true) {
+      System.out.print("Period (Years): ");
+      periodInYears = scanner.nextByte();
+      if (periodInYears >= 1 && periodInYears <= 30)
+        break;
+      System.out.println("Enter a number between 1 and 30.");
+    }
 
     scanner.close();
 
